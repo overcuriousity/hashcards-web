@@ -31,7 +31,7 @@ in-browser editor, cross-collection decks and OIDC login.
 
 ```bash
 $ curl -fsSL https://raw.githubusercontent.com/overcuriousity/hashcards-web/master/install.sh | sh
-$ cp hashcards.example.toml hashcards.toml   # then edit it
+$ cp config.example.toml hashcards.toml   # then edit it
 $ hashcards-web --config hashcards.toml
 ```
 
@@ -76,7 +76,7 @@ configuration.
 
 ## Configuration
 
-`hashcards.example.toml` is the annotated reference; this section explains
+`config.example.toml` is the annotated reference; this section explains
 what each part is for. `[server].data_dir` is the only required setting —
 everything else has a working default, and collections are not configured here
 at all: a collection is a folder you create in My Cards.

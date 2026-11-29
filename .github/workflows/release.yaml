@@ -1,7 +1,8 @@
 name: Release
 
 on:
-  workflow_dispatch:
+  push:
+    tags: ["v*"]
 
 permissions:
   contents: write
@@ -16,39 +17,15 @@ jobs:
       - name: checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: verify Cargo.toml version matches changelog
-        run: |
-          CHANGELOG_VERSION=$(python release.py version)
-          CARGO_VERSION=$(grep '^version = ' Cargo.toml | head -n1 | sed 's/version = "\(.*\)"/\1/')
-
-          echo "CHANGELOG.xml version: $CHANGELOG_VERSION"
-          echo "Cargo.toml version: $CARGO_VERSION"
-
-          if [ "$CHANGELOG_VERSION" != "$CARGO_VERSION" ]; then
-            echo "❌ Version mismatch!"
-            echo "Update Cargo.toml to version $CHANGELOG_VERSION before releasing"
-            exit 1
-          fi
-
-          echo "✅ Versions match"
-
-      - name: parse release version from CHANGELOG.xml
+      - name: tag, Cargo.toml and CHANGELOG.md agree
         id: parse
         run: |
-          VERSION=$(python release.py version)
-          echo "Found version: $VERSION"
-          echo "version=$VERSION" >> $GITHUB_OUTPUT
-
-      - name: parse release notes from CHANGELOG.xml
-        run: |
-          python release.py markdown > release-notes.md
-
-      - name: check if tag exists
-        run: |
-          if git rev-parse "v${{ steps.parse.outputs.version }}" >/dev/null 2>&1; then
-            echo "Tag v${{ steps.parse.outputs.version }} already exists!"
-            exit 1
-          fi
+          VERSION="${GITHUB_REF_NAME#v}"
+          CARGO_VERSION=$(grep -m1 '^version = ' Cargo.toml | sed 's/version = "\(.*\)"/\1/')
+          [ "$VERSION" = "$CARGO_VERSION" ] || { echo "Tag $GITHUB_REF_NAME does not match Cargo.toml version $CARGO_VERSION."; exit 1; }
+          grep -q "^## \[$VERSION\]" CHANGELOG.md || { echo "CHANGELOG.md has no section for $VERSION."; exit 1; }
+          awk "/^## \\[$VERSION\\]/{f=1;next} /^## \\[/{f=0} f" CHANGELOG.md > release-notes.md
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: check if release exists
         env:
