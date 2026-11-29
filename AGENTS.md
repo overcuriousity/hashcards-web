@@ -1,4 +1,29 @@
-Dear Claude: this document is to help you in your work.
+# AGENTS.md
+
+hashcards-web is a multi-user web server for plain-text Markdown spaced repetition (FSRS), forked from eudoxia0/hashcards and now a separate project.
+
+## Rules
+
+This app follows the overcuriousity dev manifest **v2026.11.3**:
+https://github.com/overcuriousity/overcuriousity-dev-manifest/tree/v2026.11.3/manifest
+
+- Language: rust. Kind: web. Profile: everyday.
+- Read the manifest files in number order before changing UI, security or ops.
+- Before declaring work done, run `manifest/99-review-checklist.md` and `oc-check .`.
+
+## Deviations
+
+| Rule | Deviation | Why | Status |
+|---|---|---|---|
+| STK table | maud instead of Askama, rusqlite instead of sqlx, `log`/`env_logger` instead of `tracing`. | Inherited from upstream; owner decision against rewrites. | accepted |
+| SEC-01, SEC-02 | No CSP or other security headers. | Not built yet. | planned |
+| SEC-03, SEC-04 | Inline `onclick` handlers, `style=` attributes and inline `<script>` (`src/flash.rs`, `src/cmd/serve/browse.rs`, `files_ui.rs`, `stats_page.rs`, `template.rs`, `auth.rs`). | Not cleaned up yet. | planned |
+| STK-11 | About 145 `unwrap()` outside tests; `unwrap_used`/`expect_used` not denied. | Not cleaned up yet. | planned |
+| VIS-06 | About 76 literal colours in `src/cmd/drill/style.css`. | Re-skin pending. | planned |
+| VIS-13 | Inter instead of Atkinson Hyperlegible Next. | Re-skin pending. | planned |
+| VIS-02 | No contrast unit test. | Re-skin pending. | planned |
+| OPS-06, OPS-09 | Releases are glibc, macOS and Windows binaries without the offline bundle or `install.sh --archive`. | Not built yet. | planned |
+| STK-10 | Release builds use a nightly toolchain; rustfmt options need nightly. | Not aligned yet. | planned |
 
 # Overview
 
@@ -70,7 +95,7 @@ a local CLI tool; the CLI is gone.
 - Each grade is written to the database as it happens, so an interrupted session keeps its progress. Undo marks the review `voided` rather than deleting it; read paths filter on `voided = 0`. Write the review and the card's performance in one transaction.
 - The cache stays the in-memory working state for the session (rendering, undo). It is no longer the sole writer.
 - Don't use timezones: dates are naive for a reason. Due dates etc. are more like the dates in a journal entry than precise points in time.
-- When relevant, update `CHANGELOG.xml`.
+- When relevant, update `CHANGELOG.md` under `## [Unreleased]`.
 - When updating this file, be terse.
 
 # Watch Out

@@ -6,3 +6,6 @@ __pycache__/
 
 # `make example` ships its own config; the rule above would otherwise hide it.
 !example/hashcards.toml
+/.claude/
+/.superpowers/
+/docs/superpowers/

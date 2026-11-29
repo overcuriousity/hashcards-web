@@ -33,7 +33,7 @@ const DEFAULT_CONFIG_FILE: &str = "hashcards.toml";
     about = "A web server for plain text spaced repetition.",
     after_help = "\
 The bind address, the collections to serve, and everything else are read
-from the configuration file. See hashcards.example.toml for the format."
+from the configuration file. See config.example.toml for the format."
 )]
 struct Cli {
     /// Path to the configuration file. Defaults to hashcards.toml in the
@@ -72,7 +72,7 @@ fn resolve_config_at(config: Option<&str>, default_path: &Path) -> Fallible<Reso
             None => fail(format!(
                 "No configuration file found. Expected {DEFAULT_CONFIG_FILE} in the \
                  current directory, or a path given with --config. See \
-                 hashcards.example.toml for the format."
+                 config.example.toml for the format."
             )),
         };
     }
