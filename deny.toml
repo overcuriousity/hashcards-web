@@ -39,4 +39,15 @@ ignore = [
     # crate's bignum arithmetic and has not shipped for the 0.9.x line that
     # openidconnect 4 depends on. Revisit when `rsa` publishes a fix.
     "RUSTSEC-2023-0071",
+    # RUSTSEC-2026-0543 — chrono is unmaintained, with no known vulnerability and
+    # no drop-in successor; hashcards uses it for dates and it also comes in
+    # through oauth2/openidconnect. Replace it when those crates move off it.
+    "RUSTSEC-2026-0543",
+    # RUSTSEC-2026-0459 — libsqlite3-sys 0.37 (via rusqlite 0.39) bundles an
+    # SQLite older than 3.54. The flaw needs a crafted -wal file written by
+    # someone else next to a database the process opens. hashcards only opens
+    # the per-user review databases it creates under its own data directory and
+    # never a user-supplied database file. Remove when rusqlite moves to
+    # libsqlite3-sys 0.39.
+    "RUSTSEC-2026-0459",
 ]
