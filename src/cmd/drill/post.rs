@@ -312,7 +312,6 @@ mod tests {
     use crate::cmd::drill::state::MutableState;
     use crate::cmd::drill::state::SessionDbs;
     use crate::db::Database;
-    use std::collections::HashSet;
     use crate::rng::TinyRng;
     use crate::types::card::CardContent;
     use crate::types::performance::Jitter;
@@ -320,6 +319,7 @@ mod tests {
     use crate::types::performance::Scheduling;
     use crate::types::timestamp::Timestamp;
     use chrono::NaiveDateTime;
+    use std::collections::HashSet;
     use std::path::PathBuf;
 
     fn make_mutable() -> MutableState {

@@ -7,7 +7,7 @@ use rmcp::ServerHandler;
 use rmcp::handler::server::tool::ToolRouter;
 use rmcp::model::Implementation;
 use rmcp::model::ServerCapabilities;
-use rmcp::model::ServerInfo;
+use rmcp::model::ServerConfig;
 use rmcp::service::RequestContext;
 use rmcp::tool_handler;
 
@@ -135,13 +135,13 @@ impl HashcardsMcp {
 
 #[tool_handler(router = self.tool_router)]
 impl ServerHandler for HashcardsMcp {
-    fn get_info(&self) -> ServerInfo {
+    fn get_info(&self) -> ServerConfig {
         // Built from the default and adjusted rather than written as a
-        // literal: `ServerInfo` is `#[non_exhaustive]`, so a field the SDK
+        // literal: `ServerConfig` is `#[non_exhaustive]`, so a field the SDK
         // adds later arrives with its own default instead of breaking the
         // build. The protocol version comes from there too, which is what
         // keeps negotiation the SDK's problem and not ours.
-        let mut info = ServerInfo::default();
+        let mut info = ServerConfig::default();
         info.capabilities = ServerCapabilities::builder().enable_tools().build();
         info.server_info = Implementation::new("hashcards-web", env!("CARGO_PKG_VERSION"));
         info.instructions = Some(INSTRUCTIONS.to_string());
