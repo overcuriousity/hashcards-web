@@ -1,15 +1,17 @@
 <changelog>
     <unreleased>
-        <security>
-            <change author="claude">
+        </unreleased>
+    <releases>
+        <release version="0.5.6" date="2026-12-24">
+            <security>
+                <change author="claude">
             **Dependencies updated for RustSec advisories.** The bundled SQLite
             moves to the release that fixes CVE-2026-119375 (rusqlite 0.41),
             and a lockfile refresh picks up fixed rustls, webpki, tokio,
             pulldown-cmark, rmcp, url, cookie and serde_json releases.
             </change>
-        </security>
-        </unreleased>
-    <releases>
+            </security>
+        </release>
         <release version="0.5.5" date="2026-09-17">
             <added>
                 <change author="claude">
