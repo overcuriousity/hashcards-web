@@ -369,10 +369,7 @@ mod tests {
         let start = css
             .find(query)
             .unwrap_or_else(|| panic!("no `@media {query}` block"));
-        let end = start
-            + css[start..]
-                .find("\n}")
-                .expect("unterminated media block");
+        let end = start + css[start..].find("\n}").expect("unterminated media block");
         css[start..end].to_string()
     }
 
@@ -386,9 +383,8 @@ mod tests {
     fn test_the_installed_app_floors_the_system_bar_reservation() {
         let block = media_block("@media (display-mode: standalone)");
         for edge in ["top", "bottom"] {
-            let floored = format!(
-                "max(env(safe-area-inset-{edge}, 0px), var(--system-bar-{edge}))"
-            );
+            let floored =
+                format!("max(env(safe-area-inset-{edge}, 0px), var(--system-bar-{edge}))");
             assert!(
                 block.contains(&floored),
                 "the installed app trusts a {edge} inset that may read zero: {block}"

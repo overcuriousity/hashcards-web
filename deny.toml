@@ -39,4 +39,11 @@ ignore = [
     # crate's bignum arithmetic and has not shipped for the 0.9.x line that
     # openidconnect 4 depends on. Revisit when `rsa` publishes a fix.
     "RUSTSEC-2023-0071",
+
+    # RUSTSEC-2026-0543 -- chrono is unmaintained. An "unmaintained" notice,
+    # not a known vulnerability, and no release fixes it. chrono arrives
+    # through oauth2, openidconnect, rmcp and schemars as well as directly,
+    # so dropping our own use would not remove it from the tree. Revisit
+    # when those crates move off chrono.
+    "RUSTSEC-2026-0543",
 ]
