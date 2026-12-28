@@ -296,12 +296,10 @@ pub fn render_completion_page(ctx: &RenderContext, mutable: &MutableState) -> Fa
         });
 
     let pace_rounded = median_pace_s
-        .unwrap_or_else(|| {
-            if total_reviews == 0 {
-                0.0
-            } else {
-                duration_s as f64 / total_reviews as f64
-            }
+        .unwrap_or(if total_reviews == 0 {
+            0.0
+        } else {
+            duration_s as f64 / total_reviews as f64
         })
         .round() as i64;
 
